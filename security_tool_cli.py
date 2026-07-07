@@ -9,7 +9,6 @@ Purpose: Security Tool CLI with various functionality
         - More to come
     Notes:
         - W.I.P., at the moment. Need to come up with more ideas I could add to this.
-        - Need to make  Github Repo for this project.
         - Need to implement the basic interface for the cli
         - Explore tools such as:
                 > Click
