@@ -12,6 +12,13 @@ import base64
 import requests
 import time
 import sys
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.getenv("VT_API_KEY")
+if not api_key:
+    sys.exit("Error: VT_API_KEY not found. Please check your .env file")
 
 # Test url
 url = sys.argv[1]
@@ -22,7 +29,7 @@ id_url = base64.urlsafe_b64encode(url.encode('utf-8')).decode('utf-8').rstrip('=
 
 data = {'url': url}
 api_url = 'https://www.virustotal.com/api/v3/urls'
-headers = {'x-apikey' : '6568f3212926214129243610d91f42e5d76fb8d31b36e89c930836c77f520d9e'}
+headers = {'x-apikey' : ''}
 # Post url to be scanned to VirusTotal and get report id back
 response_post = requests.post(api_url, headers=headers, data=data)
 
