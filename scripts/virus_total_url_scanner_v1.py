@@ -29,7 +29,7 @@ id_url = base64.urlsafe_b64encode(url.encode('utf-8')).decode('utf-8').rstrip('=
 
 data = {'url': url}
 api_url = 'https://www.virustotal.com/api/v3/urls'
-headers = {'x-apikey' : ''}
+headers = {'x-apikey' : api_key}
 # Post url to be scanned to VirusTotal and get report id back
 response_post = requests.post(api_url, headers=headers, data=data)
 
